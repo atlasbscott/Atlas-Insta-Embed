@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Insta Embed — Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #fafafa;
+      color: #262626;
+      min-height: 100vh;
+    }
+
+    .demo-header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: white;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .demo-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .demo-header h1 span {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-header p {
+      color: #737373;
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .demo-section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .demo-section h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .demo-section p.subtitle {
+      color: #737373;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .demo-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+      margin-bottom: 40px;
+    }
+
+    /* Embed code preview */
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    .code-block .tag { color: #569cd6; }
+    .code-block .attr { color: #9cdcfe; }
+    .code-block .val { color: #ce9178; }
+    .code-block .comment { color: #6a9955; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+
+    .status-dot.connected { background: #22c55e; }
+    .status-dot.disconnected { background: #ef4444; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-header">
+    <h1>Atlas <span>Insta Embed</span></h1>
+    <p>A lightweight, embeddable Instagram feed widget for any website.</p>
+  </div>
+
+  <!-- Status -->
+  <div class="demo-section">
+    <div class="status-bar" id="status">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Checking connection...</span>
+    </div>
+  </div>
+
+  <!-- Live Preview: Grid -->
+  <div class="demo-section">
+    <h2>Grid Layout</h2>
+    <p class="subtitle">3-column grid with hover overlays and lightbox</p>
+    <div class="demo-card">
+      <div
+        data-atlas-insta
+        data-api=""
+        data-limit="9"
+        data-cols="3"
+        data-gap="4px"
+        data-radius="8px"
+        data-captions="false"
+        data-stats="false"
+        data-lightbox="false"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Live Preview: Wide -->
+  <div class="demo-section">
+    <h2>Wide Row Layout</h2>
+    <p class="subtitle">5-column grid, no captions, smaller gap</p>
+    <div class="demo-card">
+      <div
+        data-atlas-insta
+        data-api=""
+        data-limit="5"
+        data-cols="5"
+        data-gap="2px"
+        data-radius="0"
+        data-captions="false"
+        data-stats="false"
+        data-lightbox="false"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Embed Code -->
+  <div class="demo-section">
+    <h2>Embed Code</h2>
+    <p class="subtitle">Copy this into your website's HTML to embed the feed</p>
+    <div class="demo-card">
+      <div class="code-block">
+        <span class="comment">&lt;!-- Atlas Insta Embed --&gt;</span><br>
+        <span class="tag">&lt;div</span>
+          <span class="attr"> data-atlas-insta</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-api</span>=<span class="val">"<span id="apiUrl">http://localhost:3000</span>"</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-limit</span>=<span class="val">"9"</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-cols</span>=<span class="val">"3"</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-gap</span>=<span class="val">"4px"</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-radius</span>=<span class="val">"8px"</span><br>
+        <span class="tag">&gt;&lt;/div&gt;</span><br>
+        <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"<span id="widgetUrl">http://localhost:3000</span>/widget/widget.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Configuration Reference -->
+  <div class="demo-section">
+    <h2>Configuration Options</h2>
+    <p class="subtitle">Customize the widget with data attributes</p>
+    <div class="demo-card">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr style="border-bottom: 2px solid #eee; text-align: left;">
+            <th style="padding: 10px 12px;">Attribute</th>
+            <th style="padding: 10px 12px;">Default</th>
+            <th style="padding: 10px 12px;">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-api</code></td>
+            <td style="padding: 10px 12px;">—</td>
+            <td style="padding: 10px 12px;">Your server URL (required)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-limit</code></td>
+            <td style="padding: 10px 12px;">12</td>
+            <td style="padding: 10px 12px;">Number of posts to show (max 50)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-cols</code></td>
+            <td style="padding: 10px 12px;">3</td>
+            <td style="padding: 10px 12px;">Number of columns</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-gap</code></td>
+            <td style="padding: 10px 12px;">4px</td>
+            <td style="padding: 10px 12px;">Gap between items</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-radius</code></td>
+            <td style="padding: 10px 12px;">0px</td>
+            <td style="padding: 10px 12px;">Border radius of items</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-captions</code></td>
+            <td style="padding: 10px 12px;">true</td>
+            <td style="padding: 10px 12px;">Show captions on hover</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f0f0f0;">
+            <td style="padding: 10px 12px;"><code>data-stats</code></td>
+            <td style="padding: 10px 12px;">true</td>
+            <td style="padding: 10px 12px;">Show likes/comments on hover</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 12px;"><code>data-lightbox</code></td>
+            <td style="padding: 10px 12px;">true</td>
+            <td style="padding: 10px 12px;">Open posts in lightbox (false = link to Instagram)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Widget Script -->
+  <script>
+    // Set the API base URL for the widget (same origin in demo)
+    window.ATLAS_INSTA_API = window.location.origin;
+  </script>
+  <script src="/widget/widget.js"></script>
+
+  <!-- Status Check -->
+  <script>
+    (async function checkStatus() {
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      const apiUrlEl = document.getElementById('apiUrl');
+      const widgetUrlEl = document.getElementById('widgetUrl');
+
+      // Update embed code URLs
+      apiUrlEl.textContent = window.location.origin;
+      widgetUrlEl.textContent = window.location.origin;
+
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+
+        if (data.authenticated) {
+          dot.classList.add('connected');
+          text.textContent = 'Connected to Instagram';
+        } else {
+          dot.classList.add('disconnected');
+          text.textContent = 'No access token configured. Add INSTAGRAM_ACCESS_TOKEN to your .env file.';
+        }
+      } catch {
+        dot.classList.add('disconnected');
+        text.textContent = 'Could not reach server';
+      }
+    })();
+  </script>
+
+</body>
+</html>
